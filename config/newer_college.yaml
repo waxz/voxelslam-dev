@@ -1,0 +1,48 @@
+# The authors' values for Newer College 2020 (their config/ouster.yaml, save_path "newcollege": Ouster OS1-64 and its own IMU). That file still has the
+# sections' OLD names (feature, EKF; LocalBA/eigen_value_array), which the program no longer reads: as shipped, its defaults would be used instead.
+# Here with the new names, values unchanged. Not in their file and therefore the program's defaults: none of the keys below.
+General:
+  lidar_type: 2          # Ouster
+  bagname: "run"
+  save_path: "/tmp/voxelslam_unused_"
+  is_save_map: 0
+  blind: 1
+  point_filter_num: 3
+  # extrinsic_tran, extrinsic_rota: from the recording's NAME.json (--rig)
+Odometry:
+  cov_gyr: 0.01
+  cov_acc: 1
+  rdw_gyr: 0.0001
+  rdw_acc: 0.0001
+  down_size: 0.4
+  beam_err: 0.01
+  dept_err: 0.01
+  voxel_size: 2
+  min_eigen_value: 0.01
+  degrade_bound: 100
+  point_notime: 0
+LocalBA:
+  win_size: 10
+  max_layer: 1
+  cov_gyr: 0.01
+  cov_acc: 1
+  rdw_gyr: 0.0001
+  rdw_acc: 0.0001
+  min_ba_point: 1
+  plane_eigen_value_thre: [4.0, 4.0, 4.0, 4.0]
+  imu_coef: 0.0002
+  thread_num: 5
+Loop:
+  jud_default: 0.5
+  icp_eigval: 9
+  ratio_drift: 0.01
+  curr_halt: 10
+  prev_halt: 10
+  acsize: 2
+  mgsize: 2
+  isHighFly: 0
+GBA:
+  voxel_size: 2
+  min_eigen_value: 0.01
+  eigen_value_array: [4.0, 4.0, 4.0, 4.0]
+  total_max_iter: 6
